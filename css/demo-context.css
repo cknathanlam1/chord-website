@@ -1,0 +1,68 @@
+/* Chord live demo: 'context' (shared memory). Only .dc- classes.
+   Builds on the shared window in css/demos.css. Uses only the tokens from css/tokens.css. */
+
+/* The demo measures its own width, so it can tighten up when it is small */
+.dc{container-type:inline-size;container-name:dc}
+
+/* Body split into two panes: chat on the left, memory panel on the right */
+.dc .demo-body{flex-direction:row;justify-content:stretch;align-items:stretch;gap:0;padding:0}
+.dc-chat{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-2);padding:var(--space-3);overflow:hidden;transition:opacity .3s ease}
+.dc-chat--out{opacity:0}
+.dc-chat .demo-msg{max-width:90%}
+
+/* Memory panel */
+.dc-memory{flex:none;width:36%;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);overflow:hidden;background:var(--c-surface);border-left:1px solid var(--c-border);transition:box-shadow .4s ease}
+.dc-memory--pulse{box-shadow:inset 2px 0 0 var(--c-accent)}
+.dc-memory-head{display:flex;align-items:center;gap:var(--space-1);font-weight:600}
+.dc-memory-icon{display:flex;color:var(--c-accent)}
+.dc-memory-icon svg,.dc-used-icon svg{display:block}
+.dc-memory-sub{margin:0;color:var(--c-muted);font-size:.8em;line-height:1.35}
+.dc-ais{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.dc-facts{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-1)}
+.dc-empty{margin:0;padding:var(--space-2);border:1px dashed var(--c-border);border-radius:var(--radius-s);color:var(--c-muted);font-size:.8em}
+
+/* One saved fact */
+.dc-fact{display:flex;flex-direction:column;gap:2px;padding:var(--space-2);background:var(--c-surface-2);border:1px solid var(--c-border);border-radius:var(--radius-s);font-size:.85em;line-height:1.3;transition:border-color .3s ease,box-shadow .3s ease}
+.dc-fact-text{color:var(--c-text);font-weight:600}
+.dc-fact-from{color:var(--c-muted);font-size:.88em}
+.dc-fact--new{border-color:var(--c-success);animation:dc-pop .45s ease-out both}
+.dc-fact--used{border-color:var(--c-accent);box-shadow:0 0 0 1px var(--c-accent)}
+
+/* "Save to shared memory?" card under the AI's answer */
+.dc-suggest{align-self:flex-start;max-width:90%;padding:var(--space-2) var(--space-3);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-m);animation:demo-in .25s ease-out both}
+.dc-suggest-title{font-weight:600}
+.dc-suggest-list{margin:var(--space-1) 0 var(--space-2);padding-left:1.2em;color:var(--c-muted);font-size:.9em}
+.dc-suggest-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.dc-btn{display:inline-flex;align-items:center;padding:.2em .8em;border:1px solid var(--c-border);border-radius:var(--radius-s);background:var(--c-surface-2);color:var(--c-text);font-size:.85em;font-weight:600;transition:transform .15s ease}
+.dc-btn--primary{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-accent-text)}
+.dc-btn--pressed{transform:scale(.92)}
+
+/* Divider at the top of the second chat */
+.dc-divider{display:flex;align-items:center;gap:var(--space-2);margin-bottom:auto;color:var(--c-muted);font-size:.8em;white-space:nowrap}
+.dc-divider::before,.dc-divider::after{content:'';flex:1;height:1px;background:var(--c-border)}
+
+/* "Using 2 saved facts" line before ChatGPT's answer */
+.dc-used{align-self:flex-start;animation:demo-in .25s ease-out both}
+.dc-used-icon{display:flex}
+.dc-used-icon svg{width:1em;height:1em}
+
+/* Words in the answer that came from shared memory */
+.dc-hl{padding:0 .15em;border-radius:2px;background:var(--c-surface-2);color:var(--c-text);box-shadow:inset 0 -2px 0 var(--c-accent)}
+
+@keyframes dc-pop{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+
+/* Small demos (phones): tighter spacing, smaller text, fewer extras */
+@container dc (max-width:460px){
+  .dc .demo-window{font-size:10px}
+  .dc-chat{padding:var(--space-2)}
+  .dc-memory{width:40%;padding:var(--space-2)}
+  .dc-memory-sub,.dc-ais{display:none}
+  .dc-suggest{padding:var(--space-2)}
+}
+
+/* Reduced motion: no movement */
+@media (prefers-reduced-motion: reduce){
+  .dc-chat,.dc-memory,.dc-fact,.dc-btn{transition:none}
+  .dc-fact--new,.dc-suggest,.dc-used{animation:none}
+  .dc-btn--pressed{transform:none}
+}

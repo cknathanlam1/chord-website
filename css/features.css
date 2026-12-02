@@ -1,0 +1,62 @@
+/* Chord website: Features section (filled by js/features.js).
+   Alternating two-column blocks; the middle one is flipped. Below 720px, blocks
+   stack text first, then demo. Uses only the tokens from css/tokens.css. */
+
+.features{font-family:var(--font-sans);color:var(--c-text)}
+
+/* Intro */
+.features-intro{max-width:46rem;margin:0 auto var(--space-6);text-align:center}
+.features-eyebrow{margin:0 0 var(--space-2);color:var(--c-muted);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.features-title{margin:0}
+.features-lead{margin:var(--space-3) auto 0;max-width:40rem;color:var(--c-muted)}
+
+/* One feature block: text 5 parts, demo 7 parts */
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--space-6)}
+.feature+.feature{margin-top:calc(var(--space-6) + var(--space-5))}
+.feature--flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feature--flip .feature-text{order:2}
+.feature--flip .feature-demo{order:1}
+
+/* Text */
+.feature-text{max-width:34rem}
+.feature-kicker{display:inline-flex;align-items:center;gap:var(--space-2);margin:0 0 var(--space-3);padding:var(--space-1) var(--space-3);border:1px solid var(--c-border);border-radius:999px;background:var(--c-surface);color:var(--c-text);font-size:.85rem;font-weight:600}
+.feature-kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c-accent)}
+.feature-title{margin:0 0 var(--space-3);font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.03em}
+.feature-body{margin:0 0 var(--space-3);color:var(--c-muted);font-size:1.125rem;line-height:1.6}
+.feature-points{margin:0 0 var(--space-4);padding:0;list-style:none}
+.feature-points li{position:relative;padding-left:var(--space-4);line-height:1.5}
+.feature-points li+li{margin-top:var(--space-2)}
+.feature-points li::before{content:'';position:absolute;left:2px;top:.35em;width:.55em;height:.3em;border-left:2px solid var(--c-success);border-bottom:2px solid var(--c-success);transform:rotate(-45deg)}
+.feature-link{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;color:var(--c-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--c-accent);text-decoration-thickness:2px;text-underline-offset:.3em}
+.feature-link-arrow{transition:transform .2s ease}
+.feature-link:hover .feature-link-arrow{transform:translateX(3px)}
+
+/* Demo: the 16:10 space is reserved up front so the page doesn't jump */
+.feature-demo{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-2);min-width:0}
+.feature-demo-stage{position:relative;width:100%;aspect-ratio:16/10}
+.feature-demo-toggle{display:inline-flex;align-items:center;gap:var(--space-2);min-height:36px;padding:var(--space-1) var(--space-3);border:1px solid var(--c-border);border-radius:999px;background:var(--c-surface);color:var(--c-muted);font-family:var(--font-sans);font-size:.85rem;font-weight:600}
+.feature-demo-toggle:hover{color:var(--c-text);border-color:var(--c-muted)}
+.feature-demo-toggle[hidden]{display:none}
+
+/* Shown when a demo is missing */
+.feature-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);padding:var(--space-4);border:1px dashed var(--c-border);border-radius:var(--radius-l);background:var(--c-surface);color:var(--c-muted);text-align:center}
+.feature-placeholder img{opacity:.7}
+.feature-placeholder p{margin:0}
+
+/* Below 720px: stack, text first, then demo (matches wireframe/home-mobile.html) */
+@media (max-width:719.98px){
+  .feature,.feature--flip{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .feature--flip .feature-text,.feature--flip .feature-demo{order:0}
+  .feature+.feature{margin-top:var(--space-6)}
+  .feature-text{max-width:none}
+  .features-intro{margin-bottom:var(--space-5)}
+}
+/* Very small phones: let the demo use the side margins, so it keeps its 300px minimum */
+@media (max-width:359.98px){
+  .feature-demo{margin-inline:calc(var(--space-3) * -1)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .feature-link-arrow{transition:none}
+  .feature-link:hover .feature-link-arrow{transform:none}
+}

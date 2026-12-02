@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe: Home (desktop) | Chord</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+  <nav class="wf-switcher">
+    <a href="index.html">Start</a>
+    <a href="home.html" class="is-current">Home (desktop)</a>
+    <a href="home-mobile.html">Home (phone)</a>
+    <a href="guide.html">Guide</a>
+  </nav>
+
+  <div class="wf-page">
+
+    <!-- SITE TOP BAR -->
+    <header class="wf-nav">
+      <span class="wf-label">Nav</span>
+      <strong>Chord</strong>
+      <a href="#features">Features</a>
+      <a href="guide.html">Guide</a>
+      <a class="wf-btn primary" href="#download">Download</a>
+    </header>
+    <div class="wf-note">Top bar stays at the top while scrolling. "Features" jumps to the Features section, "Guide" opens the guide page, "Download" jumps to the Download section.</div>
+
+    <!-- HERO -->
+    <section class="wf-section" id="hero">
+      <span class="wf-label">Hero</span>
+      <h1 class="wf-h1">Learning how to use AI can [6]x your productivity</h1>
+      <p>Chord: the AI manager that helps you use AI productively</p>
+      <p>
+        <a class="wf-btn primary" href="#download">Download free</a>
+        <a class="wf-btn" href="#features">See how it works</a>
+      </p>
+      <div class="wf-media" style="height: 260px;"><span>Animated background graphic</span></div>
+      <p><a href="#features" aria-label="Scroll to features">&darr; scroll arrow</a></p>
+      <div class="wf-note">Counter animation: the number in [6] counts up 1, 2, 3, 4, 5, 6 when the page opens. After that it adds +1 every 2.4 seconds while the hero is on screen, and stops at 99.</div>
+      <div class="wf-note">The subline and buttons fade in after the counter reaches 6. The page is usable straight away; nothing waits on the animation.</div>
+      <div class="wf-note">Buttons: "Download free" jumps to the Download section (#download). "See how it works" and the scroll arrow jump to the Features section (#features).</div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="wf-section" id="features">
+      <span class="wf-label">Features</span>
+      <h2 class="wf-h2">What Chord can do</h2>
+      <div class="wf-note">Each feature block fades in and slides up slightly as you scroll to it. People who turn off motion in their computer settings see it without the movement.</div>
+
+      <!-- 1 Auto: text left, video right -->
+      <div class="wf-row">
+        <div class="wf-col">
+          <span class="wf-label">Feature 1: Auto</span>
+          <h2 class="wf-h2">The right AI for every task</h2>
+          <p>Each AI has its own strengths. Chord picks the best tool, and the best model inside it, for each task.</p>
+          <div class="wf-line"></div>
+          <div class="wf-line short"></div>
+        </div>
+        <div class="wf-col">
+          <div class="wf-media" style="height: 320px;"><span>Demo video: Auto</span></div>
+        </div>
+      </div>
+
+      <!-- 2 Projects: video left, text right -->
+      <div class="wf-row">
+        <div class="wf-col">
+          <div class="wf-media" style="height: 320px;"><span>Demo video: Projects</span></div>
+        </div>
+        <div class="wf-col">
+          <span class="wf-label">Feature 2: Projects</span>
+          <h2 class="wf-h2">Big jobs, split and shared</h2>
+          <p>Chord splits a project into workstreams, gives each one to the right AI, and combines the results. You get faster output, lower usage and better results.</p>
+          <div class="wf-line"></div>
+          <div class="wf-line short"></div>
+        </div>
+      </div>
+
+      <!-- 3 Sharing context: text left, video right -->
+      <div class="wf-row">
+        <div class="wf-col">
+          <span class="wf-label">Feature 3: Sharing context</span>
+          <h2 class="wf-h2">One memory for all your AIs</h2>
+          <p>What the AIs know is shared between them, so you never have to explain your project twice.</p>
+          <div class="wf-line"></div>
+          <div class="wf-line short"></div>
+        </div>
+        <div class="wf-col">
+          <div class="wf-media" style="height: 320px;"><span>Demo video: Sharing context</span></div>
+        </div>
+      </div>
+      <div class="wf-note">Demo videos play silently on a loop only while on screen, with play/pause controls. Videos still need to be recorded.</div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="wf-section" id="download">
+      <span class="wf-label">Download</span>
+      <h2 class="wf-h2">Get Chord. It's free.</h2>
+      <div class="wf-line short"></div>
+      <p><a class="wf-btn primary" href="../downloads/ChordSetup.exe" download>Download for Windows</a></p>
+      <div class="wf-note">"Download for Windows" downloads downloads/ChordSetup.exe. Still to confirm: installer size, version and system requirements (shown under the button).</div>
+
+      <span class="wf-label">3 step cards</span>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <div class="wf-box">
+          <strong>1. Download</strong>
+          <div class="wf-line"></div>
+        </div>
+        <div class="wf-box">
+          <strong>2. Install</strong>
+          <div class="wf-line"></div>
+        </div>
+        <div class="wf-box">
+          <strong>3. Connect your AI accounts</strong>
+          <div class="wf-line"></div>
+        </div>
+      </div>
+
+      <div class="wf-row">
+        <div class="wf-col">
+          <span class="wf-label">FAQ</span>
+          <div class="wf-box">
+            <p><strong>Is Chord really free?</strong></p>
+            <div class="wf-line short"></div>
+            <p><strong>Do I need my own AI subscriptions?</strong></p>
+            <div class="wf-line short"></div>
+            <p><strong>What happens to my data?</strong></p>
+            <div class="wf-line short"></div>
+          </div>
+          <div class="wf-note">Privacy answer still to confirm.</div>
+        </div>
+        <div class="wf-col">
+          <span class="wf-label">Guide</span>
+          <div class="wf-box">
+            <p><strong>New to Chord?</strong></p>
+            <div class="wf-line"></div>
+            <a class="wf-btn" href="guide.html">Read the guide</a>
+          </div>
+          <div class="wf-note">"Read the guide" opens guide.html.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SITE FOOTER -->
+    <footer class="wf-footer">
+      <span class="wf-label">Footer</span>
+      <span>&copy; 2026 Chord</span>
+      <a href="guide.html">Guide</a>
+      <a href="#download">Download</a>
+    </footer>
+
+  </div>
+</body>
+</html>

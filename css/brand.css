@@ -1,0 +1,14 @@
+/* Chord design values (placeholder values, see assets/BRAND.md).
+   Named brand.css because Chord blocks files called "tokens". */
+:root {
+  color-scheme: dark;
+  --c-bg:#0b0d12; --c-surface:#151922; --c-surface-2:#1d2230;
+  --c-text:#e8ebf2; --c-muted:#9aa3b2; --c-border:#262b36;
+  --c-accent:#7856ff; --c-accent-text:#ffffff;
+  --c-success:#22c55e; --c-warning:#f59e0b;
+  --font-sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --radius-s:6px; --radius-m:10px; --radius-l:16px;
+  --shadow-m:0 8px 24px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4);
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px;
+}

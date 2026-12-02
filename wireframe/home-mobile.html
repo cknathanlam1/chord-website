@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe: Home (phone)</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+  <nav class="wf-switcher">
+    <a href="index.html">Start</a>
+    <a href="home.html">Home (desktop)</a>
+    <a href="home-mobile.html" class="is-current">Home (phone)</a>
+    <a href="guide.html">Guide</a>
+  </nav>
+
+  <div class="wf-note">Phone layout, about 390px wide. Same content and order as the desktop home page, stacked into one column.</div>
+
+  <div class="wf-phone">
+
+    <!-- TOP BAR -->
+    <header class="wf-nav">
+      <span class="wf-label">NAV</span>
+      <strong>Chord</strong>
+      <span class="wf-btn" aria-label="Menu">&#9776;</span>
+    </header>
+    <div class="wf-note">The &#9776; menu button opens the links: Features, Guide, Download.</div>
+
+    <!-- HERO -->
+    <section class="wf-section">
+      <span class="wf-label">HERO</span>
+      <h1 class="wf-h1" style="font-size:1.75rem">Learning how to use AI can [6]x your productivity</h1>
+      <div class="wf-note">Counter: the number counts 1, 2, 3, 4, 5, 6 on load, then goes up by 1 every 2.4 seconds while the hero is on screen, and stops at 99.</div>
+      <p>Chord: the AI manager that helps you use AI productively</p>
+      <div>
+        <a class="wf-btn primary" href="#download" style="display:block;text-align:center">Download free</a>
+      </div>
+      <div style="margin-top:8px">
+        <a class="wf-btn" href="#features" style="display:block;text-align:center">See how it works</a>
+      </div>
+      <div class="wf-note">Hero text is smaller than on desktop. The two buttons are stacked, full width. "Download free" jumps to Download; "See how it works" jumps to Features.</div>
+      <p style="text-align:center"><a href="#features" aria-label="Scroll to features">&darr;</a></p>
+      <div class="wf-note">Scroll arrow: jumps to Features.</div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="wf-section" id="features">
+      <span class="wf-label">FEATURES</span>
+      <div class="wf-note">On phones every feature is one column: text first, video below, in the same order for all three.</div>
+
+      <div class="wf-col">
+        <span class="wf-label">FEATURE 1: AUTO</span>
+        <h2 class="wf-h2">Chord picks the best AI for each task</h2>
+        <div class="wf-line"></div>
+        <div class="wf-line"></div>
+        <div class="wf-line short"></div>
+        <div class="wf-media" style="height:200px">Demo video: Auto mode</div>
+      </div>
+
+      <div class="wf-col">
+        <span class="wf-label">FEATURE 2: PROJECTS</span>
+        <h2 class="wf-h2">Chord manages your projects</h2>
+        <div class="wf-line"></div>
+        <div class="wf-line"></div>
+        <div class="wf-line short"></div>
+        <div class="wf-media" style="height:200px">Demo video: Projects and workstreams</div>
+      </div>
+
+      <div class="wf-col">
+        <span class="wf-label">FEATURE 3: SHARING CONTEXT</span>
+        <h2 class="wf-h2">Your AIs share what they know</h2>
+        <div class="wf-line"></div>
+        <div class="wf-line"></div>
+        <div class="wf-line short"></div>
+        <div class="wf-media" style="height:200px">Demo video: Sharing context</div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="wf-section" id="download">
+      <span class="wf-label">DOWNLOAD</span>
+      <h2 class="wf-h2">Free</h2>
+      <div class="wf-line short"></div>
+      <a class="wf-btn primary" href="../downloads/ChordSetup.exe" style="display:block;text-align:center">Download for Windows</a>
+      <div class="wf-note">Button downloads downloads/ChordSetup.exe. Installer size and version still to confirm.</div>
+
+      <span class="wf-label">STEPS</span>
+      <div class="wf-box">Step 1: Download</div>
+      <div class="wf-box">Step 2: Open ChordSetup.exe</div>
+      <div class="wf-box">Step 3: Connect your AI accounts</div>
+      <div class="wf-note">Step cards are stacked one above the other on phones.</div>
+
+      <span class="wf-label">FAQ</span>
+      <div class="wf-box">Question 1 <div class="wf-line short"></div></div>
+      <div class="wf-box">Question 2 <div class="wf-line short"></div></div>
+      <div class="wf-box">Question 3 <div class="wf-line short"></div></div>
+
+      <a class="wf-btn" href="guide.html" style="display:block;text-align:center">Read the guide</a>
+      <div class="wf-note">"Read the guide" opens the guide page (guide.html on the real site; the guide wireframe here).</div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="wf-footer">
+      <span class="wf-label">FOOTER</span>
+      <span>&copy; 2026 Chord</span> &middot; <a href="guide.html">Guide</a> &middot; <a href="#download">Download</a>
+    </footer>
+
+  </div>
+</body>
+</html>

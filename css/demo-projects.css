@@ -1,0 +1,120 @@
+/* Chord website: 'projects' demo. Only .dp- classes; shared .demo-* classes live in css/demos.css. */
+
+.dp-stream {
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* newest at the bottom, older items slide off the top */
+  gap: var(--space-2);
+  overflow: hidden;
+  font-size: clamp(10px, 2.2cqw, 14px); /* scales with the demo's own width */
+  line-height: 1.35;
+}
+.dp-stream > * { flex: none; }
+
+/* Fade-in for anything new */
+.dp-stream > * { transition: opacity 0.35s ease, transform 0.35s ease; }
+.dp-stream > .dp-enter { opacity: 0; transform: translateY(6px); }
+
+/* "Split it?" prompt */
+.dp-split {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--c-accent);
+  border-radius: var(--radius-m);
+  background: var(--c-surface);
+}
+.dp-split-title { font-weight: 600; }
+.dp-split-text { color: var(--c-muted); margin-top: 2px; }
+.dp-split-actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.dp-btn {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-s);
+  color: var(--c-text);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.dp-btn--primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-text); }
+.dp-btn--pressed { transform: scale(0.94); box-shadow: 0 0 0 2px var(--c-accent); }
+
+/* Workstream board */
+.dp-board-head {
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-muted);
+  margin-bottom: var(--space-1);
+}
+.dp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.dp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-m);
+  background: var(--c-surface);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.dp-card--in { opacity: 1; transform: none; }
+.dp-card--working { border-color: var(--c-accent); }
+.dp-card--done { border-color: var(--c-success); }
+.dp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.dp-card-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-ai { flex: none; }
+.dp-card-why { color: var(--c-muted); font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-track {
+  height: 5px;
+  border-radius: var(--radius-s);
+  background: var(--c-surface-2);
+  overflow: hidden;
+}
+.dp-fill {
+  width: 0;
+  height: 100%;
+  background: var(--c-accent);
+  transition: width 0.09s linear;
+}
+.dp-card--done .dp-fill { background: var(--c-success); }
+.dp-status { font-size: 0.85em; color: var(--c-muted); font-family: var(--font-mono); }
+.dp-card--done .dp-status { color: var(--c-success); }
+
+/* Combining + result */
+.dp-combining { align-items: center; }
+.dp-combining-label { margin-left: var(--space-1); color: var(--c-muted); }
+.dp-result-title { font-weight: 600; }
+.dp-result-list { margin: var(--space-1) 0; padding-left: 1.2em; }
+.dp-result-note { color: var(--c-muted); }
+.dp-result-files {
+  margin-top: var(--space-1);
+  font-size: 0.85em;
+  font-family: var(--font-mono);
+  color: var(--c-success);
+}
+
+/* Narrow demos: keep cards readable */
+@container (max-width: 420px) {
+  .dp-card-why { display: none; }
+  .dp-card { padding: var(--space-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-stream > *, .dp-card, .dp-fill, .dp-btn { transition: none; }
+  .dp-card { opacity: 1; transform: none; }
+}

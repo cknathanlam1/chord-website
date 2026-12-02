@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test: projects demo</title>
+  <link rel="stylesheet" href="../css/brand.css">
+  <link rel="stylesheet" href="../css/demos.css">
+  <link rel="stylesheet" href="../css/demo-projects.css">
+  <style>
+    body { margin: 0; padding: var(--space-4); background: var(--c-bg); color: var(--c-text); font-family: var(--font-sans); }
+    .test-controls { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+    .test-wide { max-width: 760px; }
+    .test-narrow { width: 300px; margin-top: var(--space-5); }
+  </style>
+</head>
+<body>
+  <h1>Projects demo test</h1>
+  <div class="test-controls">
+    <button type="button" data-act="play">Play</button>
+    <button type="button" data-act="pause">Pause</button>
+    <button type="button" data-act="reset">Reset</button>
+  </div>
+  <p>Wide (760px max):</p>
+  <div class="test-wide" id="wide"></div>
+  <p>Narrowest allowed (300px):</p>
+  <div class="test-narrow" id="narrow"></div>
+  <p id="status"></p>
+
+  <script defer src="../js/demos/demos-core.js"></script>
+  <script defer src="../js/demos/demo-projects.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var status = document.getElementById('status');
+      if (!window.ChordDemos) { status.textContent = 'ChordDemos missing: is js/demos/demos-core.js there?'; return; }
+      var demos = [
+        window.ChordDemos.mount(document.getElementById('wide'), 'projects'),
+        window.ChordDemos.mount(document.getElementById('narrow'), 'projects')
+      ];
+      if (!demos[0]) { status.textContent = "'projects' is not registered."; return; }
+      demos.forEach(function (d) { d.play(); });
+      document.querySelectorAll('[data-act]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var act = b.getAttribute('data-act');
+          demos.forEach(function (d) { d[act](); });
+        });
+      });
+      status.textContent = 'Mounted. Reduced motion: ' +
+        (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'on (finished state shown)' : 'off');
+    });
+  </script>
+</body>
+</html>

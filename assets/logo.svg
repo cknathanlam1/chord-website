@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 64' role='img' aria-label='Chord'>
+  <!-- PLACEHOLDER logo (mark + name): replace with the real Chord app logo -->
+  <circle cx='25' cy='24' r='17' fill='#7856ff' fill-opacity='.86'/>
+  <circle cx='40' cy='24' r='17' fill='#22d3ee' fill-opacity='.82'/>
+  <circle cx='32' cy='40' r='17' fill='#a78bfa' fill-opacity='.85'/>
+  <text x='72' y='44' fill='#e8ebf2' font-family='Segoe UI Variable Display, Segoe UI, system-ui, sans-serif' font-size='38' font-weight='800' letter-spacing='-1'>Chord</text>
+</svg>

@@ -1,0 +1,73 @@
+/* Chord live demos: the shared fake Chord window and chat bubbles.
+   Uses only the design tokens from css/tokens.css. */
+
+/* Root: fills the parent width at 16:10 */
+.demo{position:relative;width:100%;min-width:300px;aspect-ratio:16/10;font-family:var(--font-sans);color:var(--c-text);font-size:clamp(11px,1.15vw,14px);line-height:1.45}
+.demo-window{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-l);box-shadow:var(--shadow-m)}
+
+/* Title bar: logo + chat title on the left, Windows controls on the right */
+.demo-titlebar{flex:none;display:flex;align-items:center;gap:var(--space-2);height:2.6em;padding:0 var(--space-3);background:var(--c-surface);border-bottom:1px solid var(--c-border);color:var(--c-muted);font-size:.85em}
+.demo-titlebar-logo{flex:none;width:1.3em;height:1.3em;background:url('../assets/logo-mark.svg') center/contain no-repeat}
+.demo-titlebar-title{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--c-text);font-weight:600}
+.demo-titlebar-controls{flex:none;display:flex;gap:var(--space-3);color:var(--c-muted)}
+.demo-titlebar-controls svg{display:block}
+
+/* Conversation area: newest messages stay at the bottom */
+.demo-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-2);padding:var(--space-3);overflow:hidden}
+
+/* Chat bar: attach, text box, mode, send */
+.demo-chatbar{flex:none;display:flex;align-items:center;gap:var(--space-2);margin:0 var(--space-3) var(--space-3);padding:var(--space-1) var(--space-1) var(--space-1) var(--space-2);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-m)}
+.demo-chatbar-attach{flex:none;display:flex;color:var(--c-muted)}
+.demo-chatbar-input{flex:1;min-width:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;min-height:2em}
+.demo-chatbar-placeholder{color:var(--c-muted)}
+.demo-chatbar-input.is-typing .demo-chatbar-placeholder{display:none}
+.demo-chatbar-text{overflow:hidden;text-overflow:ellipsis}
+.demo-caret{display:none;width:1px;height:1.1em;margin-left:1px;background:var(--c-text)}
+.demo-chatbar-input.is-typing .demo-caret{display:inline-block}
+.demo-chatbar-mode{flex:none;padding:.15em .7em;border:1px solid var(--c-border);border-radius:999px;background:var(--c-surface-2);color:var(--c-text);font-size:.85em;font-weight:600}
+.demo-chatbar-mode.is-auto{border-color:var(--c-accent);color:var(--c-accent)}
+.demo-chatbar-send{flex:none;display:flex;align-items:center;justify-content:center;width:2em;height:2em;border-radius:var(--radius-s);background:var(--c-surface-2);color:var(--c-muted);transition:background-color .2s ease,color .2s ease,transform .15s ease}
+.demo-chatbar-send.is-ready{background:var(--c-accent);color:var(--c-accent-text)}
+.demo-chatbar-send.is-pressed{transform:scale(.92)}
+
+/* Messages */
+.demo-msg{max-width:82%;padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);animation:demo-in .25s ease-out both}
+.demo-msg--user{align-self:flex-end;background:var(--c-accent);color:var(--c-accent-text);border-bottom-right-radius:var(--radius-s)}
+.demo-msg--ai{align-self:flex-start;background:var(--c-surface);border:1px solid var(--c-border);border-bottom-left-radius:var(--radius-s)}
+.demo-msg p{margin:0}
+.demo-msg p+p{margin-top:var(--space-1)}
+.demo-msg code{font-family:var(--font-mono);font-size:.92em;padding:0 .3em;border-radius:var(--radius-s);background:var(--c-surface-2)}
+.demo-msg pre{margin:var(--space-1) 0 0;padding:var(--space-2);font-family:var(--font-mono);font-size:.88em;line-height:1.4;white-space:pre-wrap;border-radius:var(--radius-s);background:var(--c-surface-2)}
+.demo-msg-from{display:flex;align-items:center;gap:var(--space-1);margin-bottom:var(--space-1);color:var(--c-muted);font-size:.8em;font-weight:600}
+
+/* "Thinking" dots shown before an answer */
+.demo-typing{align-self:flex-start;display:inline-flex;gap:4px;padding:var(--space-2) var(--space-3);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-m);animation:demo-in .25s ease-out both}
+.demo-typing span{width:6px;height:6px;border-radius:50%;background:var(--c-muted);animation:demo-dot 1.2s ease-in-out infinite}
+.demo-typing span:nth-child(2){animation-delay:.15s}
+.demo-typing span:nth-child(3){animation-delay:.3s}
+
+/* Small label pill: which AI / model, status */
+.demo-badge{display:inline-flex;align-items:center;gap:.4em;padding:.1em .6em;border:1px solid var(--c-border);border-radius:999px;background:var(--c-surface-2);color:var(--c-text);font-size:.78em;font-weight:600;white-space:nowrap}
+.demo-badge--accent{border-color:var(--c-accent);color:var(--c-accent)}
+.demo-badge--success{border-color:var(--c-success);color:var(--c-success)}
+.demo-badge--warning{border-color:var(--c-warning);color:var(--c-warning)}
+
+/* Attached picture thumbnail inside a user message */
+.demo-attachment{display:block;width:6em;height:4em;margin-bottom:var(--space-1);border-radius:var(--radius-s);background:linear-gradient(135deg,var(--c-surface-2),var(--c-border))}
+
+@keyframes demo-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes demo-dot{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ---------- Auto demo (.da-) ---------- */
+.da-route{align-self:flex-start;display:flex;flex-direction:column;gap:var(--space-1);max-width:88%;padding:var(--space-2) var(--space-3);border:1px dashed var(--c-border);border-radius:var(--radius-m);color:var(--c-muted);font-size:.88em;animation:demo-in .25s ease-out both}
+.da-route-pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1)}
+.da-route-label{font-weight:600;color:var(--c-text)}
+.da-route-reason{margin:0}
+
+/* Reduced motion: no movement, no blinking */
+@media (prefers-reduced-motion: reduce){
+  .demo-msg,.demo-typing,.da-route{animation:none}
+  .demo-typing span{animation:none;opacity:.6}
+  .demo-chatbar-send{transition:none}
+  .demo-chatbar-send.is-pressed{transform:none}
+}

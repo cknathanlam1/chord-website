@@ -1,0 +1,67 @@
+/* Guide page (guide.html) */
+.guide-page { padding: 72px 0 120px; }
+.guide-header { max-width: 760px; margin-bottom: 56px; }
+.guide-header .h2 { margin-top: 12px; }
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.guide-toc {
+  position: sticky;
+  top: 96px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.guide-toc-title { margin: 0 0 12px; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.guide-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.guide-toc a:not(.btn) {
+  display: block;
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  font-size: .95rem;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.guide-toc a:not(.btn):hover { color: var(--text); }
+.guide-toc a.is-active { color: var(--text); border-left-color: var(--accent); background: rgba(124, 92, 255, .12); }
+.guide-toc-download { width: 100%; margin-top: 20px; }
+
+.guide-content { max-width: 760px; }
+.guide-section { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--border); }
+.guide-section:last-child { border-bottom: 0; margin-bottom: 0; }
+.guide-section h2 { margin: 0 0 16px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -.03em; line-height: 1.2; }
+.guide-section h3 { margin: 28px 0 6px; font-size: 1.1rem; }
+.guide-section p, .guide-section li { color: #c9cfdb; }
+.guide-section ol, .guide-section ul { padding-left: 1.3em; }
+.guide-section li { margin-bottom: 8px; }
+.guide-section strong { color: var(--text); }
+.guide-link { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+
+.guide-todo {
+  margin-top: 24px;
+  padding: 28px 24px;
+  border: 2px dashed rgba(124, 92, 255, .5);
+  border-radius: 12px;
+  background: rgba(124, 92, 255, .06);
+  color: var(--muted);
+  font-size: .92rem;
+  text-align: center;
+}
+.guide-todo::before { content: 'TO DO · '; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+
+@media (max-width: 900px) {
+  .guide-page { padding-top: 48px; }
+  .guide-layout { grid-template-columns: 1fr; gap: 40px; }
+  .guide-toc { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-toc a:not(.btn) { transition: none; }
+}
