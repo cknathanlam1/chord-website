@@ -25,3 +25,5 @@ button,input{font:inherit}img{max-width:100%}a{color:inherit;text-decoration:non
 .nav-logo img{width:34px;height:34px;object-fit:contain}
 .nav-links>a:not(.btn),.site-footer a{min-height:44px;display:inline-flex;align-items:center}
 :focus-visible{outline:3px solid var(--c-accent)}
+/* Anything marked hidden stays hidden, even if another rule sets display. */
+[hidden]{display:none!important}

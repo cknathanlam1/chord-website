@@ -36,7 +36,7 @@
           </li>
         </ol>
 
-        <div class="dl-guide reveal">
+        <div class="dl-guide reveal" hidden>
           <p>New to Chord? The guide walks you through every step.</p>
           <a class="btn btn-secondary" href="guide.html">Read the guide</a>
         </div>

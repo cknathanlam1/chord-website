@@ -168,7 +168,7 @@
   text-align: center;
 }
 
-/* Glow pulse when the counter settles on 6. */
+/* Glow pulse when the counter reaches 10. */
 .hero-counter::after {
   content: "";
   position: absolute;
