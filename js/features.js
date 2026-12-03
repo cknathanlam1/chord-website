@@ -136,7 +136,7 @@
     item.stage.innerHTML = '';
     var box = el('div', 'feature-placeholder');
     var img = el('img');
-    img.src = 'assets/logo-mark.svg';
+    img.src = 'assets/logo-mark.svg?v=0.1.4';
     img.alt = '';
     img.width = 40;
     img.height = 40;
