@@ -30,7 +30,7 @@
   transition: color .2s ease, background-color .2s ease, border-color .2s ease;
 }
 .guide-toc a:not(.btn):hover { color: var(--text); }
-.guide-toc a.is-active { color: var(--text); border-left-color: var(--accent); background: rgba(124, 92, 255, .12); }
+.guide-toc a.is-active { color: var(--text); border-left-color: var(--accent); background: rgba(164, 143, 234, .12); }
 .guide-toc-download { width: 100%; margin-top: 20px; }
 
 .guide-content { max-width: 760px; }
@@ -38,7 +38,7 @@
 .guide-section:last-child { border-bottom: 0; margin-bottom: 0; }
 .guide-section h2 { margin: 0 0 16px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -.03em; line-height: 1.2; }
 .guide-section h3 { margin: 28px 0 6px; font-size: 1.1rem; }
-.guide-section p, .guide-section li { color: #c9cfdb; }
+.guide-section p, .guide-section li { color: var(--c-text-soft); }
 .guide-section ol, .guide-section ul { padding-left: 1.3em; }
 .guide-section li { margin-bottom: 8px; }
 .guide-section strong { color: var(--text); }
@@ -47,9 +47,9 @@
 .guide-todo {
   margin-top: 24px;
   padding: 28px 24px;
-  border: 2px dashed rgba(124, 92, 255, .5);
+  border: 2px dashed rgba(164, 143, 234, .5);
   border-radius: 12px;
-  background: rgba(124, 92, 255, .06);
+  background: rgba(164, 143, 234, .06);
   color: var(--muted);
   font-size: .92rem;
   text-align: center;

@@ -10,12 +10,11 @@
           <p class="eyebrow">Get Chord</p>
           <h2 class="h2">Free to download. Free to use.</h2>
           <p class="lead">Chord works with the Claude, ChatGPT and Gemini subscriptions you already have.</p>
-          <a class="btn btn-primary dl-button" href="downloads/ChordSetup.exe" download>
+          <a class="btn btn-primary dl-button" href="https://github.com/cknathanlam1/chord-website/releases/latest/download/ChordSetup.exe">
             <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download for Windows
           </a>
-          <p class="dl-meta">Windows · Free</p>
-          <!-- TODO: confirm installer file size and version number, then add them to .dl-meta -->
+          <p class="dl-meta">Windows · Free · Version 0.1.4 · 142 MB</p>
         </div>
 
         <ol class="dl-steps">

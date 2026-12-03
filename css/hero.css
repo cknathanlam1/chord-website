@@ -175,7 +175,7 @@
   inset: -35% -60%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.5), transparent);
+  background: radial-gradient(closest-side, rgba(158, 212, 184, 0.5), transparent);
   opacity: 0;
   pointer-events: none;
 }

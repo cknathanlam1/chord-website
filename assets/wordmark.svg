@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -64 224 70' role='img' aria-label='Chord'>
+  <!-- The Chord wordmark (the app's brand/Wordmark.tsx), dark theme. -->
+  <defs>
+    <linearGradient id='wm' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='212' y2='0'>
+      <stop offset='0' stop-color='#e6e8eb'/>
+      <stop offset='0.45' stop-color='#e6e8eb'/>
+      <stop offset='0.75' stop-color='#a48fea'/>
+      <stop offset='1' stop-color='#9ed4b8'/>
+    </linearGradient>
+  </defs>
+  <g fill='none' stroke='url(#wm)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'>
+    <path d='M31.79 -29.57 A18 18 0 1 0 31.79 -6.43 M50 -60 V0 M50 -20 A15 15 0 0 1 80 -20 V0 M144 -36 V0 M144 -18 A18 18 0 0 1 162 -36 M176 -18 A18 18 0 1 1 212 -18 A18 18 0 1 1 176 -18 M212 -60 V0'/>
+    <path d='M94 -18 A18 18 0 1 1 130 -18 A18 18 0 1 1 94 -18'/>
+  </g>
+</svg>

@@ -7,10 +7,10 @@
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 2);
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(124, 92, 255, .28), transparent 60%),
-    radial-gradient(80% 60% at 100% 100%, rgba(34, 211, 238, .16), transparent 60%),
+    radial-gradient(120% 80% at 50% 0%, rgba(164, 143, 234, .28), transparent 60%),
+    radial-gradient(80% 60% at 100% 100%, rgba(158, 212, 184, .16), transparent 60%),
     var(--surface);
-  box-shadow: 0 0 0 1px rgba(124, 92, 255, .15), 0 40px 120px -40px rgba(124, 92, 255, .55);
+  box-shadow: 0 0 0 1px rgba(164, 143, 234, .15), 0 40px 120px -40px rgba(164, 143, 234, .55);
 }
 .dl-glow {
   position: absolute;
@@ -36,7 +36,7 @@
   padding: 18px 36px;
   font-size: 1.15rem;
   border-radius: 14px;
-  box-shadow: 0 12px 40px -8px rgba(124, 92, 255, .7);
+  box-shadow: 0 12px 40px -8px rgba(164, 143, 234, .7);
 }
 .dl-icon { width: 22px; height: 22px; }
 .dl-meta { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
@@ -49,7 +49,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-.dl-step { padding: 28px; background: rgba(21, 25, 34, .75); }
+.dl-step { padding: 28px; background: rgba(28, 29, 32, .75); }
 .dl-step:nth-child(2) { transition-delay: .1s; }
 .dl-step:nth-child(3) { transition-delay: .2s; }
 .dl-step h3 { margin: 18px 0 8px; font-size: 1.15rem; letter-spacing: -.02em; }

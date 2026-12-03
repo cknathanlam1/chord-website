@@ -1,6 +1,23 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
-  <!-- PLACEHOLDER favicon: replace with the real Chord app icon -->
-  <circle cx='25' cy='24' r='17' fill='#7856ff' fill-opacity='.86'/>
-  <circle cx='40' cy='24' r='17' fill='#22d3ee' fill-opacity='.82'/>
-  <circle cx='32' cy='40' r='17' fill='#a78bfa' fill-opacity='.85'/>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'>
+  <!-- The Chord app icon (the app's build/icon.svg): three nested arcs, white to violet, and a mint dot. -->
+  <defs>
+    <linearGradient id='tile' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0' stop-color='#2c2e33'/>
+      <stop offset='1' stop-color='#16171a'/>
+    </linearGradient>
+    <linearGradient id='arcs' gradientUnits='userSpaceOnUse' x1='44' y1='0' x2='200' y2='0'>
+      <stop offset='0' stop-color='#E6E8EB'/>
+      <stop offset='0.45' stop-color='#E6E8EB'/>
+      <stop offset='0.85' stop-color='#A48FEA'/>
+      <stop offset='1' stop-color='#A48FEA'/>
+    </linearGradient>
+  </defs>
+  <rect width='256' height='256' rx='58' fill='url(#tile)'/>
+  <rect x='1' y='1' width='254' height='254' rx='57' fill='none' stroke='#ffffff' stroke-opacity='0.06' stroke-width='2'/>
+  <g fill='none' stroke='url(#arcs)' stroke-width='13' stroke-linecap='round'>
+    <path d='M 172.1 68.3 A 78 78 0 1 0 172.1 187.7'/>
+    <path d='M 156.7 86.6 A 54 54 0 1 0 156.7 169.4'/>
+    <path d='M 141.3 105 A 30 30 0 1 0 141.3 151'/>
+  </g>
+  <circle cx='194' cy='128' r='10' fill='#9ED4B8'/>
 </svg>
