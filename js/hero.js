@@ -10,9 +10,12 @@
   var SETTLE = 10;        // each round counts 1..10, glows here, then starts again at 1
   var HOLD = 2400;        // ms to rest on 10 before starting again
 
-  // Each round: wait before each step (fast at first, then slower) and roll speed.
-  var INTRO_GAPS = [550, 150, 150, 170, 200, 240, 290, 360, 460];   // before 2 ... 10
-  var INTRO_SPEED = [180, 180, 180, 200, 240, 280, 340, 420, 520];
+  // Each round, in tenths: 1.1 ... 1.9 slowly, then 2, 3 ... 10 in whole numbers,
+  // speeding up so 4-5 onwards is a blur, then a soft landing on 10.
+  var STEPS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+  var GAPS  = [1100, 850, 720, 620, 540, 480, 420, 380, 350, 340, 300, 240, 190, 150, 130, 120, 120, 130]; // ms before each step
+  var LAND = 500;         // roll time for the final step onto 10
+  var FAST = 160;         // steps quicker than this roll linearly with a slight blur
 
   var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var reduce = !!(reduceMQ && reduceMQ.matches);
@@ -73,6 +76,7 @@
 
   function setPos(d, pos, ms) {
     d.strip.style.transitionDuration = ms + 'ms';
+    d.strip.style.transitionTimingFunction = (ms > 0 && ms < 150) ? 'linear' : '';
     d.strip.style.transform = 'translate3d(0,' + (-pos * ROW) + 'em,0)';
     d.pos = pos;
   }
@@ -118,6 +122,51 @@
     }, ms + 40);
   }
 
+  /* Decimal part (".1" ... ".9"), shown only between 1 and 2. */
+  var frac = null;   // { wrap, d }
+
+  function showFrac(f, ms) {
+    if (f > 0) {
+      if (!frac) {
+        var wrap = document.createElement('span');
+        wrap.className = 'hero-frac';
+        var dot = document.createElement('span');
+        dot.className = 'hero-dot';
+        dot.textContent = '.';
+        var d = makeDigit();
+        wrap.appendChild(dot);
+        wrap.appendChild(d.el);
+        counterEl.appendChild(wrap);
+        setPos(d, 0, 0);
+        void counterEl.offsetWidth; // render on 0 before rolling to 1
+        frac = { wrap: wrap, d: d };
+      }
+      setPos(frac.d, f, ms);
+      return;
+    }
+    if (!frac) return;
+    // Back to a whole number: roll .9 over to .0, then drop the decimal part.
+    var old = frac;
+    frac = null;
+    if (ms > 0) {
+      setPos(old.d, 10, ms);
+      window.setTimeout(function () {
+        if (old.wrap.parentNode) old.wrap.parentNode.removeChild(old.wrap);
+      }, ms + 40);
+    } else if (old.wrap.parentNode) {
+      old.wrap.parentNode.removeChild(old.wrap);
+    }
+  }
+
+  // t is in tenths: 11 shows "1.1", 20 shows "2".
+  function showTenths(t, ms) {
+    var whole = Math.floor(t / 10);
+    var f = t % 10;
+    show(whole, ms);
+    showFrac(f, ms);
+    srEl.textContent = f ? whole + '.' + f : String(whole);
+  }
+
   function pulse() {
     counterEl.classList.remove('is-pulse');
     void counterEl.offsetWidth;
@@ -134,7 +183,9 @@
   // Start again from a single digit showing 1.
   function resetToOne() {
     counterEl.innerHTML = '';
+    counterEl.classList.remove('is-fast');
     digits = [];
+    frac = null;
     show(1, 0);
   }
 
@@ -145,7 +196,7 @@
     return;
   }
 
-  /* ---------- Rounds: 1, 2 ... 10, glow, rest, back to 1 ---------- */
+  /* ---------- Rounds: 1, 1.1 ... 1.9, 2, 3 ... 10, glow, rest, back to 1 ---------- */
 
   var roundDone = false;
   var visible = true;
@@ -158,17 +209,21 @@
     resetToOne();
 
     var wait = 0;
-    INTRO_GAPS.forEach(function (gap, i) {
+    var last = STEPS.length - 1;
+    STEPS.forEach(function (t, i) {
+      var gap = GAPS[i];
+      var speed = i === last ? LAND : (gap < FAST ? gap : Math.round(gap * 0.85));
       wait += gap;
       introTimers.push(window.setTimeout(function () {
-        show(i + 2, INTRO_SPEED[i]);
+        counterEl.classList.toggle('is-fast', i !== last && gap < FAST);
+        showTenths(t, speed);
       }, wait));
     });
     introTimers.push(window.setTimeout(function () {
       pulse();
       roundDone = true;
       scheduleRestart();
-    }, wait + INTRO_SPEED[INTRO_SPEED.length - 1]));
+    }, wait + LAND));
   }
 
   // A new round only starts while the hero is on screen.
@@ -216,6 +271,8 @@
     reduce = true;
     introTimers.forEach(window.clearTimeout);
     stopRestart();
+    showFrac(0, 0);
+    counterEl.classList.remove('is-fast');
     show(SETTLE, 0);
     digits.forEach(function (d) { if (d.pos === 10) setPos(d, 0, 0); });
   }

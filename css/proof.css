@@ -1,0 +1,94 @@
+/* Proof section (index.html #proof): "How do we know this works?" */
+.proof-head { max-width: 760px; }
+.proof-head .h2 { margin-top: 12px; }
+
+.proof-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.proof-story { display: grid; gap: 40px; }
+.proof-story h3 { margin: 0 0 10px; font-size: 1.25rem; letter-spacing: -.02em; }
+.proof-story p { margin: 0; color: var(--muted); }
+
+.proof-built {
+  padding: 28px;
+  border-left: 3px solid var(--accent);
+}
+
+.proof-test .lead { margin: 0 0 16px; color: var(--text); }
+.proof-test .lead strong { color: var(--accent); }
+.proof-test p:not(.lead) + p { margin-top: 12px; }
+.proof-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.proof-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--text); }
+.proof-list svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent-2); }
+
+.proof-results {
+  padding: clamp(28px, 4vw, 44px);
+  transition-delay: .1s;
+}
+.proof-stat { margin: 0 0 32px; line-height: 1; }
+.proof-stat strong {
+  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  color: var(--accent);
+}
+.proof-stat span { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: var(--text); }
+
+.proof-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.proof-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: baseline;
+}
+.proof-bar-label { font-weight: 600; color: var(--text); }
+.proof-bar-time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.proof-bar-track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.proof-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--muted);
+  transition: width 1s ease-out;
+}
+.proof-bar:first-child .proof-bar-fill { background: var(--accent); }
+.proof-bar:last-child .proof-bar-fill { transition-delay: .15s; }
+.proof-results.is-visible .proof-bar-fill { width: var(--w); }
+
+.proof-caption { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
+.proof-why {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+@media (max-width: 767px) {
+  .proof-grid { grid-template-columns: 1fr; margin-top: 40px; }
+  .proof-story { gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-results { transition-delay: 0s; }
+  .proof-bar-fill { width: var(--w); transition: none !important; }
+}

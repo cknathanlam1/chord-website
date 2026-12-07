@@ -8,7 +8,7 @@
 
   var INTRO = {
     eyebrow: 'What Chord can do',
-    title: 'Three AIs, working as one team',
+    title: 'Your AIs, working as one team',
     lead: 'Claude, ChatGPT and Gemini are each good at different things. Chord brings them together in one app, using the subscriptions you already have.'
   };
 

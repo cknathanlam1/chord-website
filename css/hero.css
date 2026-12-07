@@ -129,7 +129,6 @@
 /* "[N]x": the rolling number plus the x. */
 .hero-counter-wrap {
   white-space: nowrap;
-  color: var(--accent-2);
 }
 
 /* Odometer: each digit is a window showing one row of a 0-9-0 strip. */
@@ -167,6 +166,15 @@
   line-height: 1.1em;
   text-align: center;
 }
+
+/* Decimal part (1.1 ... 1.9) and the slight blur while the count races. */
+.hero-frac,
+.hero-dot {
+  display: inline-block;
+  height: 1.1em;
+  vertical-align: top;
+}
+.hero-counter.is-fast .hero-digit-strip { filter: blur(0.6px); }
 
 /* Glow pulse when the counter reaches 10. */
 .hero-counter::after {
